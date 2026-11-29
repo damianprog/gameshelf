@@ -6,6 +6,8 @@ import Layout from "./components/Layout/Layout";
 import Panel from "./components/Panel/Panel";
 import StatusBadge from "./components/StatusBadge/StatusBadge";
 import gamesData from "./temporaryData/games";
+import AddGameForm from "./components/AddGameForm/AddGameForm";
+import type { Game } from "./types/models";
 
 function App() {
   const [games, setGames] = useState(gamesData);
@@ -33,6 +35,9 @@ function App() {
             </div>
           </Panel>
           <Backlog games={games} />
+          <Panel title="Add game">
+            <AddGameForm onSubmit={(game: Game) => {}} />
+          </Panel>
         </div>
       </Layout>
     </>

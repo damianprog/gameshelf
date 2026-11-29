@@ -1,0 +1,26 @@
+.textField {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--font-size-regular);
+  font-weight: var(--fw-labels);
+  color: var(--clr-text-secondary);
+}
+
+.input {
+  background: var(--clr-background);
+  border: 1px solid var(--clr-border-secondary);
+  border-radius: var(--border-radius-regular);
+  font-size: var(--font-size-regular);
+  padding-inline: var(--spacing-500);
+  padding-block: var(--spacing-100);
+}
+
+.input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: color-mix(in srgb, var(--clr-accent) 18%, transparent) 0px 0px 0px
+    3px;
+  outline: none;
+}
