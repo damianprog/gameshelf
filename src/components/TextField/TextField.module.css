@@ -16,6 +16,7 @@
   font-size: var(--font-size-regular);
   padding-inline: var(--spacing-500);
   padding-block: var(--spacing-100);
+  color: var(--clr-text-main);
 }
 
 .input:focus {

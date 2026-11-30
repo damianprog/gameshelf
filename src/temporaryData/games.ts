@@ -34,7 +34,7 @@ const games: Game[] = [
   {
     id: crypto.randomUUID(),
     title: "Cyberpunk 2077",
-    platform: "PS5",
+    platform: "PlayStation",
     status: "Dropped",
     dateAdded: new Date("2026-06-11"),
     rating: 6,
