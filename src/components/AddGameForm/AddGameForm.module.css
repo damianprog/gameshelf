@@ -1,0 +1,61 @@
+.addGameForm {
+  display: grid;
+  gap: var(--spacing-700);
+}
+
+.selectWrapper {
+  display: grid;
+  gap: var(--spacing-200);
+}
+
+.selectLabel {
+  font-size: var(--font-size-regular);
+  font-weight: var(--fw-labels);
+  color: var(--clr-text-secondary);
+}
+
+.select {
+  background: var(--clr-background);
+  border: 1px solid var(--clr-border-secondary);
+  border-radius: var(--border-radius-regular);
+  font-size: var(--font-size-regular);
+  padding-left: var(--spacing-500);
+  padding-right: calc(2 * var(--spacing-500) + 10px);
+  height: 40px;
+  color: var(--clr-text-main);
+  appearance: none;
+  background-image: url(../../assets/chevron-down.svg);
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-500) center;
+}
+
+.select:invalid {
+  color: var(--clr-text-subtle);
+}
+
+.select:focus {
+  border-color: var(--clr-accent);
+  box-shadow: color-mix(in srgb, var(--clr-accent) 18%, transparent) 0px 0px 0px
+    3px;
+  outline: none;
+}
+
+.select option {
+  color: var(--clr-text-main);
+}
+
+.selectsWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-600);
+}
+
+.rating {
+  width: 120px;
+}
+
+.buttonsWrapper {
+  display: flex;
+  gap: var(--spacing-400);
+  justify-content: right;
+}
