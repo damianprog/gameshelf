@@ -7,12 +7,20 @@ import Panel from "./components/Panel/Panel";
 import StatusBadge from "./components/StatusBadge/StatusBadge";
 import gamesData from "./temporaryData/games";
 import AddGameForm from "./components/AddGameForm/AddGameForm";
-import type { NewGame } from "./types/models";
+import type { Game, NewGame } from "./types/models";
 
 function App() {
   const [games, setGames] = useState(gamesData);
 
-  const addGame = (newGame: NewGame): void => {};
+  const addGame = (newGame: NewGame): void => {
+    const game: Game = {
+      ...newGame,
+      id: crypto.randomUUID(),
+      dateAdded: new Date(),
+    };
+
+    setGames((prev) => [...prev, game]);
+  };
 
   return (
     <>

@@ -1,4 +1,4 @@
-import type { NewGame, Platform, Status } from "../../types/models";
+import { isPlatform, isStatus, type NewGame } from "../../types/models";
 import Button from "../Button/Button";
 import TextField from "../TextField/TextField";
 import styles from "./AddGameForm.module.css";
@@ -16,20 +16,39 @@ function AddGameForm({ onSubmit }: AddGameFormProps) {
     const title = formData.get("title");
     const platform = formData.get("platform");
     const status = formData.get("status");
+    const rating = formData.get("rating");
+    const note = formData.get("note");
 
     if (
       typeof title !== "string" ||
+      title.trim() === "" ||
       typeof platform !== "string" ||
-      typeof status !== "string"
+      !isPlatform(platform) ||
+      typeof status !== "string" ||
+      !isStatus(status) ||
+      typeof rating !== "string" ||
+      typeof note !== "string"
     ) {
       return;
     }
 
     const newGame: NewGame = {
-      title,
-      platform: platform as Platform,
-      status: status as Status,
+      title: title.trim(),
+      platform: platform,
+      status: status,
     };
+
+    if (rating !== "") {
+      newGame.rating = Number(rating);
+    }
+
+    if (note.trim() !== "") {
+      newGame.note = note.trim();
+    }
+
+    onSubmit(newGame);
+
+    e.currentTarget.reset();
   };
 
   return (
@@ -38,6 +57,7 @@ function AddGameForm({ onSubmit }: AddGameFormProps) {
         label="Title"
         name="title"
         placeholder="e.g. Hollow Knight"
+        pattern=".*\S.*"
         required
       />
       <div className={styles.status}>
