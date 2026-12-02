@@ -8,6 +8,8 @@
   justify-content: center;
   gap: var(--spacing-300);
   border: 1px solid transparent;
+  padding-inline: var(--button-padding-inline);
+  padding-block: var(--button-padding-block);
 }
 
 .button:disabled[aria-busy="false"] {
@@ -60,24 +62,31 @@
 }
 
 .sm {
+  --button-padding-inline: var(--spacing-500);
+  --button-padding-block: var(--spacing-200);
+
   border-radius: var(--border-radius-sm);
-  padding-inline: var(--spacing-500);
-  padding-block: var(--spacing-200);
   font-size: var(--font-size-small);
 }
 
 .md {
+  --button-padding-inline: var(--spacing-700);
+  --button-padding-block: var(--spacing-300);
+
   border-radius: var(--border-radius-regular);
-  padding-inline: var(--spacing-700);
-  padding-block: var(--spacing-300);
   font-size: var(--font-size-regular);
 }
 
 .lg {
+  --button-padding-inline: var(--spacing-800);
+  --button-padding-block: var(--spacing-400);
+
   border-radius: var(--border-radius-md);
-  padding-inline: var(--spacing-800);
-  padding-block: var(--spacing-400);
   font-size: var(--font-size-headings-sm);
+}
+
+.squareShape {
+  --button-padding-inline: var(--button-padding-block);
 }
 
 @keyframes spin {

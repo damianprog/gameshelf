@@ -18,9 +18,17 @@ const sizes: Record<sizeKeys, string> = {
   lg: styles.lg,
 };
 
+type shapeKeys = "default" | "square";
+
+const shapes: Record<shapeKeys, string> = {
+  default: "",
+  square: styles.squareShape,
+};
+
 type ButtonProps = ComponentProps<"button"> & {
   variant?: variantsKeys;
   size?: sizeKeys;
+  shape?: shapeKeys;
   loading?: boolean;
   loadingText?: string;
 };
@@ -28,6 +36,7 @@ type ButtonProps = ComponentProps<"button"> & {
 function Button({
   variant = "primary",
   size = "md",
+  shape = "default",
   loading = false,
   className,
   disabled,
@@ -39,7 +48,7 @@ function Button({
   return (
     <button
       {...buttonProps}
-      className={`${styles.button} ${className ?? ""} ${variants[variant]} ${sizes[size]}`}
+      className={`${styles.button} ${className ?? ""} ${variants[variant]} ${sizes[size]} ${shapes[shape]}`}
       disabled={loading || disabled}
       aria-busy={loading}
       type={type}

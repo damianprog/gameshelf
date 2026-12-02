@@ -23,6 +23,10 @@ function App() {
     dispatch({ type: "add", payload: game });
   };
 
+  const deleteGame = (id: string): void => {
+    dispatch({ type: "delete", payload: id });
+  };
+
   return (
     <>
       <Layout>
@@ -45,7 +49,7 @@ function App() {
               <StatusBadge status="Dropped"></StatusBadge>
             </div>
           </Panel>
-          <Backlog games={games} />
+          <Backlog games={games} onDelete={deleteGame} />
           <Panel title="Add game">
             <AddGameForm onSubmit={addGame} />
           </Panel>

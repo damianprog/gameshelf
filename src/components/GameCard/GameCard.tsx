@@ -1,4 +1,6 @@
 import type { Game } from "../../types/models";
+import Button from "../Button/Button";
+import TrashIcon from "../Icons/TrashIcon";
 import StatusBadge from "../StatusBadge/StatusBadge";
 import styles from "./GameCard.module.css";
 
@@ -8,6 +10,10 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 
+type GameCardProps = Game & {
+  onDelete: (id: string) => void;
+};
+
 function GameCard({
   thumbnail,
   title,
@@ -15,9 +21,19 @@ function GameCard({
   status,
   dateAdded,
   rating,
-}: Game) {
+  onDelete,
+}: GameCardProps) {
   return (
     <div className={styles.gameCard}>
+      <Button
+        className={styles.deleteButton}
+        variant="danger"
+        size="sm"
+        shape="square"
+        aria-label={`Remove ${title}`}
+      >
+        <TrashIcon aria-hidden />
+      </Button>
       <div className={styles.thumbnailContainer}>
         {thumbnail && (
           <img className={styles.thumbnail} src={thumbnail} alt="" />
