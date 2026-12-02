@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useReducer } from "react";
 import "./App.css";
 import Backlog from "./components/Backlog/Backlog";
 import Button from "./components/Button/Button";
@@ -8,9 +8,10 @@ import StatusBadge from "./components/StatusBadge/StatusBadge";
 import gamesData from "./temporaryData/games";
 import AddGameForm from "./components/AddGameForm/AddGameForm";
 import type { Game, NewGame } from "./types/models";
+import backlogReducer from "./state/backlogReducer";
 
 function App() {
-  const [games, setGames] = useState(gamesData);
+  const [games, dispatch] = useReducer(backlogReducer, gamesData);
 
   const addGame = (newGame: NewGame): void => {
     const game: Game = {
@@ -19,7 +20,7 @@ function App() {
       dateAdded: new Date(),
     };
 
-    setGames((prev) => [...prev, game]);
+    dispatch({ type: "add", payload: game });
   };
 
   return (
