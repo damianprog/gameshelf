@@ -14,6 +14,8 @@ export function isStatus(value: string): value is Status {
   return statuses.includes(value as Status);
 }
 
+export type GameStatus = Pick<Game, "id" | "status">;
+
 export type Game = {
   id: string;
   thumbnail?: string;

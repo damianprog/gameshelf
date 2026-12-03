@@ -7,7 +7,7 @@ import Panel from "./components/Panel/Panel";
 import StatusBadge from "./components/StatusBadge/StatusBadge";
 import gamesData from "./temporaryData/games";
 import AddGameForm from "./components/AddGameForm/AddGameForm";
-import type { Game, NewGame } from "./types/models";
+import type { Game, GameStatus, NewGame } from "./types/models";
 import backlogReducer from "./state/backlogReducer";
 
 function App() {
@@ -25,6 +25,10 @@ function App() {
 
   const deleteGame = (id: string): void => {
     dispatch({ type: "delete", payload: id });
+  };
+
+  const updateGameStatus = (gameStatus: GameStatus): void => {
+    dispatch({ type: "updateStatus", payload: gameStatus });
   };
 
   return (
@@ -49,7 +53,11 @@ function App() {
               <StatusBadge status="Dropped"></StatusBadge>
             </div>
           </Panel>
-          <Backlog games={games} onDelete={deleteGame} />
+          <Backlog
+            games={games}
+            onDelete={deleteGame}
+            onChangeStatus={updateGameStatus}
+          />
           <Panel title="Add game">
             <AddGameForm onSubmit={addGame} />
           </Panel>

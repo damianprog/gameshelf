@@ -1,4 +1,4 @@
-import type { Game } from "../../types/models";
+import type { Game, GameStatus } from "../../types/models";
 import Button from "../Button/Button";
 import TrashIcon from "../Icons/TrashIcon";
 import StatusBadge from "../StatusBadge/StatusBadge";
@@ -12,6 +12,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 
 type GameCardProps = Game & {
   onDelete: (id: string) => void;
+  onChangeStatus: (gameStatus: GameStatus) => void;
 };
 
 function GameCard({
@@ -23,6 +24,7 @@ function GameCard({
   dateAdded,
   rating,
   onDelete,
+  onChangeStatus,
 }: GameCardProps) {
   return (
     <div className={styles.gameCard}>
