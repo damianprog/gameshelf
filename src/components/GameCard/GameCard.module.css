@@ -8,7 +8,24 @@
 }
 
 .deleteButton {
+  opacity: 0;
   position: absolute;
+  top: var(--spacing-600);
+  right: var(--spacing-600);
+  backdrop-filter: blur(8px) brightness(30%);
+}
+
+.gameCard:hover,
+.gameCard:focus-within {
+  .deleteButton {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .deleteButton {
+    opacity: 1;
+  }
 }
 
 .thumbnailContainer {

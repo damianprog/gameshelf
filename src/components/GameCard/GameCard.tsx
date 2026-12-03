@@ -15,6 +15,7 @@ type GameCardProps = Game & {
 };
 
 function GameCard({
+  id,
   thumbnail,
   title,
   platform,
@@ -31,6 +32,7 @@ function GameCard({
         size="sm"
         shape="square"
         aria-label={`Remove ${title}`}
+        onClick={() => onDelete(id)}
       >
         <TrashIcon aria-hidden />
       </Button>
