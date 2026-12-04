@@ -1,0 +1,25 @@
+.statusSelect {
+  --dropdown-icon-width: 10px;
+
+  position: relative;
+}
+
+.chevronDownIcon {
+  position: absolute;
+  right: var(--spacing-500);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--dropdown-icon-width);
+  height: auto;
+  pointer-events: none;
+}
+
+.select {
+  composes: status from "../Status.module.css";
+  appearance: none;
+  color: inherit;
+  padding-right: calc(
+    var(--spacing-500) + var(--spacing-300) + var(--dropdown-icon-width)
+  );
+  cursor: pointer;
+}

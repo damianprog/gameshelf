@@ -1,4 +1,4 @@
-.statusBadge {
+.status {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -11,14 +11,6 @@
   font-size: var(--font-size-small);
   font-weight: var(--fw-labels);
   line-height: 1.1;
-}
-
-.statusBadge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: currentColor;
 }
 
 .planned {

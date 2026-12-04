@@ -1,8 +1,7 @@
 import type { Game, GameStatus, Status } from "../../types/models";
 import Button from "../Button/Button";
 import TrashIcon from "../Icons/TrashIcon";
-import StatusBadge from "../StatusBadge/StatusBadge";
-import StatusSelect from "../StatusSelect/StatusSelect";
+import StatusSelect from "../Status/StatusSelect/StatusSelect";
 import styles from "./GameCard.module.css";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -61,7 +60,6 @@ function GameCard({
           </span>
         </div>
         <footer className={styles.footer}>
-          {/* <StatusBadge status={status} /> */}
           <StatusSelect selectedStatus={status} onChange={handleChangeStatus} />
           <span className={styles.rating}>
             {rating !== undefined ? `${rating}/10` : "\u2014"}

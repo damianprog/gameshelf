@@ -1,0 +1,11 @@
+.statusBadge {
+  composes: status from "../Status.module.css";
+}
+
+.statusBadge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
