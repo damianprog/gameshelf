@@ -6,7 +6,7 @@ export function isPlatform(value: string): value is Platform {
   return platforms.includes(value as Platform);
 }
 
-const statuses = ["Planned", "Playing", "Finished", "Dropped"] as const;
+export const statuses = ["Planned", "Playing", "Finished", "Dropped"] as const;
 
 export type Status = (typeof statuses)[number];
 
