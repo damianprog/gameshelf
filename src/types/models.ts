@@ -28,3 +28,17 @@ export type Game = {
 };
 
 export type NewGame = Omit<Game, "id" | "dateAdded">;
+
+export const gameSortProperties = [
+  "title",
+  "dateAdded",
+  "rating",
+] as const satisfies readonly (keyof Game)[];
+
+export type GameSortProperty = (typeof gameSortProperties)[number];
+
+export const sortDirections = ["asc", "desc"] as const;
+
+export type SortDirection = (typeof sortDirections)[number];
+
+export type GameSortKey = `${GameSortProperty}_${SortDirection}`;
