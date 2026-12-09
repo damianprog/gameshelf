@@ -18,8 +18,11 @@
   composes: status from "../Status.module.css";
   appearance: none;
   color: inherit;
+  cursor: pointer;
+}
+
+.statusSelect .select {
   padding-right: calc(
     var(--spacing-500) + var(--spacing-300) + var(--dropdown-icon-width)
   );
-  cursor: pointer;
 }

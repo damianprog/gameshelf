@@ -42,3 +42,11 @@ export const sortDirections = ["asc", "desc"] as const;
 export type SortDirection = (typeof sortDirections)[number];
 
 export type GameSortKey = `${GameSortProperty}_${SortDirection}`;
+
+export const gameSortKeys: readonly GameSortKey[] = gameSortProperties.flatMap(
+  (property) => {
+    return sortDirections.map(
+      (direction) => `${property}_${direction}` as const,
+    );
+  },
+);
