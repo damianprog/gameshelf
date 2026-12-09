@@ -37,9 +37,17 @@ export const gameSortProperties = [
 
 export type GameSortProperty = (typeof gameSortProperties)[number];
 
+export function isGameSortProperty(value: string): value is GameSortProperty {
+  return gameSortProperties.includes(value as GameSortProperty);
+}
+
 export const sortDirections = ["asc", "desc"] as const;
 
 export type SortDirection = (typeof sortDirections)[number];
+
+export function isSortDirection(value: string): value is SortDirection {
+  return sortDirections.includes(value as SortDirection);
+}
 
 export type GameSortKey = `${GameSortProperty}_${SortDirection}`;
 
@@ -50,3 +58,7 @@ export const gameSortKeys: readonly GameSortKey[] = gameSortProperties.flatMap(
     );
   },
 );
+
+export function isGameSortKey(value: string): value is GameSortKey {
+  return gameSortKeys.includes(value as GameSortKey);
+}

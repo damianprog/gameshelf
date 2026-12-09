@@ -1,5 +1,9 @@
 import styles from "./SortSelect.module.css";
-import { type GameSortKey, gameSortKeys } from "../../types/models";
+import {
+  type GameSortKey,
+  gameSortKeys,
+  isGameSortKey,
+} from "../../types/models";
 
 type SortSelectProps = {
   selectedSort: GameSortKey;
@@ -11,15 +15,30 @@ const sortLabels: Record<GameSortKey, string> = {
   title_desc: "Title Z-A",
   dateAdded_asc: "Oldest first",
   dateAdded_desc: "Newest first",
-  rating_asc: "Highest rated",
-  rating_desc: "Lowest rated",
+  rating_asc: "Lowest rated",
+  rating_desc: "Highest rated",
 };
 
 function SortSelect({ selectedSort, onChange }: SortSelectProps) {
+  const handleChange: React.ChangeEventHandler<
+    HTMLSelectElement,
+    HTMLSelectElement
+  > = (e) => {
+    if (isGameSortKey(e.target.value)) {
+      onChange(e.target.value);
+    }
+  };
+
   return (
-    <select className={styles.sortSelect}>
+    <select
+      className={styles.sortSelect}
+      value={selectedSort}
+      onChange={handleChange}
+    >
       {gameSortKeys.map((gameSortKey) => (
-        <option value={gameSortKey}>{sortLabels[gameSortKey]}</option>
+        <option key={gameSortKey} value={gameSortKey}>
+          {sortLabels[gameSortKey]}
+        </option>
       ))}
     </select>
   );
