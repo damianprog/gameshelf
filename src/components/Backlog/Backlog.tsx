@@ -28,10 +28,37 @@ function Backlog({ games, onDelete, onChangeStatus }: BacklogProps) {
       isGameSortProperty(gameSortProperty) &&
       isSortDirection(sortDirection)
     ) {
-      console.log();
+      return games.toSorted((a, b) => {
+        const propertyA = a[gameSortProperty];
+        const propertyB = b[gameSortProperty];
+        let result = 0;
+
+        if (typeof propertyA === "number" && typeof propertyB === "number") {
+          result = propertyA - propertyB;
+        } else if (
+          typeof propertyA === "string" &&
+          typeof propertyB === "string"
+        ) {
+          result = propertyA.localeCompare(propertyB);
+        } else if (propertyA instanceof Date && propertyB instanceof Date) {
+          result = propertyA.getTime() - propertyB.getTime();
+        } else if (propertyA === undefined && propertyB === undefined) {
+          return 0;
+        } else if (propertyA === undefined) {
+          return 1;
+        } else if (propertyB === undefined) {
+          return -1;
+        }
+
+        if (sortDirection === "desc") {
+          result = result * -1;
+        }
+
+        return result;
+      });
     }
 
-    return [];
+    return games;
   };
 
   return (
@@ -42,7 +69,7 @@ function Backlog({ games, onDelete, onChangeStatus }: BacklogProps) {
       }
     >
       <div className={styles.gamesCards}>
-        {games.map((game) => (
+        {sortedGames().map((game) => (
           <GameCard
             key={game.id}
             {...game}
