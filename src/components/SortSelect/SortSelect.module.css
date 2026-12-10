@@ -1,0 +1,30 @@
+.sortSelect {
+  --dropdown-icon-width: 10px;
+
+  position: relative;
+}
+
+.select {
+  width: 210px;
+  height: 40px;
+  background-color: var(--clr-background);
+  color: var(--clr-text-main);
+  border: 1px solid var(--clr-border-secondary);
+  border-radius: var(--border-radius-regular);
+  appearance: none;
+  cursor: pointer;
+  padding-left: var(--spacing-500);
+  padding-right: calc(2 * var(--spacing-500) + var(--dropdown-icon-width));
+  font-size: var(--font-size-regular);
+}
+
+.chevronDownIcon {
+  position: absolute;
+  right: var(--spacing-500);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--dropdown-icon-width);
+  height: auto;
+  pointer-events: none;
+  color: var(--clr-text-muted);
+}

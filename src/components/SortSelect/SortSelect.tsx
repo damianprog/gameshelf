@@ -4,6 +4,7 @@ import {
   gameSortKeys,
   isGameSortKey,
 } from "../../types/models";
+import ChevronDownIcon from "../Icons/ChevronDownIcon";
 
 type SortSelectProps = {
   selectedSort: GameSortKey;
@@ -30,17 +31,20 @@ function SortSelect({ selectedSort, onChange }: SortSelectProps) {
   };
 
   return (
-    <select
-      className={styles.sortSelect}
-      value={selectedSort}
-      onChange={handleChange}
-    >
-      {gameSortKeys.map((gameSortKey) => (
-        <option key={gameSortKey} value={gameSortKey}>
-          {sortLabels[gameSortKey]}
-        </option>
-      ))}
-    </select>
+    <div className={styles.sortSelect}>
+      <select
+        className={styles.select}
+        value={selectedSort}
+        onChange={handleChange}
+      >
+        {gameSortKeys.map((gameSortKey) => (
+          <option key={gameSortKey} value={gameSortKey}>
+            {sortLabels[gameSortKey]}
+          </option>
+        ))}
+      </select>
+      <ChevronDownIcon className={styles.chevronDownIcon} aria-hidden />
+    </div>
   );
 }
 
