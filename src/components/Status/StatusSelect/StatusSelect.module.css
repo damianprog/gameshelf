@@ -26,3 +26,8 @@
     var(--spacing-500) + var(--spacing-300) + var(--dropdown-icon-width)
   );
 }
+
+.select option {
+  color: var(--clr-text-main);
+  background-color: var(--clr-background);
+}
