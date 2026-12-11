@@ -9,6 +9,16 @@ type SearchFormProps = {
 function SearchForm({ onSearch }: SearchFormProps) {
   const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const title = formData.get("title");
+
+    if (typeof title !== "string" || title.trim() === "") {
+      return;
+    }
+
+    onSearch(title.trim());
   };
 
   return (
@@ -17,6 +27,7 @@ function SearchForm({ onSearch }: SearchFormProps) {
         name="title"
         placeholder="Search games. e.g. Hades, Hollow Knight..."
         className={styles.input}
+        aria-label="Search games"
       />
       <Button type="submit">Search</Button>
     </form>

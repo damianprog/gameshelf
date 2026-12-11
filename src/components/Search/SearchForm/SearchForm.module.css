@@ -1,8 +1,6 @@
 .searchForm {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 6fr 1fr;
+  gap: var(--spacing-700);
   background-color: var(--clr-surface-main);
-}
-
-.input {
 }

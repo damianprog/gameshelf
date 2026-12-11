@@ -4,11 +4,18 @@ import type { ComponentProps } from "react";
 type TextFieldProps = ComponentProps<"input"> & {
   label?: string;
   name: string;
+  wrapperClassName?: string;
 };
 
-function TextField({ label, name, className, ...inputProps }: TextFieldProps) {
+function TextField({
+  label,
+  name,
+  className,
+  wrapperClassName,
+  ...inputProps
+}: TextFieldProps) {
   return (
-    <div className={styles.textField}>
+    <div className={`${styles.textField} ${wrapperClassName ?? ""}`}>
       {label && (
         <label className={styles.label} htmlFor={name}>
           {label}
