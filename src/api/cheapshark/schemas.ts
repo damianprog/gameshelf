@@ -1,29 +1,32 @@
 import { z } from "zod";
 
 const PriceSchema = z.string().trim().min(1).pipe(z.coerce.number());
+const IsOnSaleSchema = z.enum(["0", "1"]).transform((v) => v === "1");
 
-const GameSearchResultSchema = z
+const DealSchema = z
   .object({
     gameID: z.string(),
-    cheapest: PriceSchema,
-    cheapestDealID: z.string(),
-    external: z.string(),
     thumb: z.string(),
+    title: z.string(),
+    dealID: z.string(),
+    storeID: z.string(),
+    salePrice: PriceSchema,
+    normalPrice: PriceSchema,
+    isOnSale: IsOnSaleSchema,
   })
   .transform((raw) => ({
     id: raw.gameID,
     thumbnail: raw.thumb,
-    title: raw.external,
-    lowestPrice: raw.cheapest,
-    cheapestDealID: raw.cheapestDealID,
+    title: raw.title,
+    dealID: raw.dealID,
+    storeID: raw.storeID,
+    salePrice: raw.salePrice,
+    normalPrice: raw.normalPrice,
+    isOnSale: raw.isOnSale,
   }));
 
-const GameSearchResultsSchema = z.array(GameSearchResultSchema);
+const DealsSchema = z.array(DealSchema);
 
-type GameSearchResult = z.infer<typeof GameSearchResultSchema>;
+type Deal = z.infer<typeof DealSchema>;
 
-export {
-  GameSearchResultSchema,
-  GameSearchResultsSchema,
-  type GameSearchResult,
-};
+export { DealSchema, DealsSchema, type Deal };

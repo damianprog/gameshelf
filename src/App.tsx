@@ -9,7 +9,7 @@ import gamesData from "./temporaryData/games";
 import AddGameForm from "./components/AddGameForm/AddGameForm";
 import type { Game, GameStatus, NewGame } from "./types/models";
 import backlogReducer from "./state/backlogReducer";
-import GameSearch from "./components/GameSearch/GameSearch";
+import DealSearch from "./components/DealSearch/DealSearch";
 
 function App() {
   const [games, dispatch] = useReducer(backlogReducer, gamesData);
@@ -62,7 +62,7 @@ function App() {
           <Panel title="Add game">
             <AddGameForm onSubmit={addGame} />
           </Panel>
-          <GameSearch />
+          <DealSearch />
         </div>
       </Layout>
     </>

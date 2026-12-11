@@ -1,12 +1,12 @@
 import Button from "../../Button/Button";
 import TextField from "../../TextField/TextField";
-import styles from "./SearchForm.module.css";
+import styles from "./DealSearchForm.module.css";
 
-type SearchFormProps = {
+type DealSearchFormProps = {
   onSearch: (title: string) => void;
 };
 
-function SearchForm({ onSearch }: SearchFormProps) {
+function DealSearchForm({ onSearch }: DealSearchFormProps) {
   const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
 
@@ -34,4 +34,4 @@ function SearchForm({ onSearch }: SearchFormProps) {
   );
 }
 
-export default SearchForm;
+export default DealSearchForm;

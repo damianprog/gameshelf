@@ -1,28 +1,28 @@
 import { z } from "zod";
-import { GameSearchResultsSchema, type GameSearchResult } from "./schemas";
+import { DealsSchema, type Deal } from "./schemas";
 
-async function searchGames(title: string): Promise<GameSearchResult[]> {
-  const url = new URL(`https://www.cheapshark.com/api/1.0/games`);
+async function searchDeals(title: string): Promise<Deal[]> {
+  const url = new URL(`https://www.cheapshark.com/api/1.0/deals`);
   url.searchParams.set("title", title);
 
   const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error(
-      `Search games request failed for title: "${title}". Response status: ${response.status}`,
+      `Search deals request failed for title: "${title}". Response status: ${response.status}`,
     );
   }
 
   const json: unknown = await response.json();
 
-  const result = GameSearchResultsSchema.safeParse(json);
+  const result = DealsSchema.safeParse(json);
 
   if (!result.success) {
     console.error(z.prettifyError(result.error));
-    throw new Error("Invalid GameSearchResults data");
+    throw new Error("Invalid Deals data");
   }
 
   return result.data;
 }
 
-export default searchGames;
+export default searchDeals;
