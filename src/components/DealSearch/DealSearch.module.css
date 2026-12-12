@@ -1,0 +1,8 @@
+.dealSearch {
+  background-color: var(--clr-background);
+}
+
+.wrapper {
+  display: grid;
+  gap: var(--spacing-800);
+}

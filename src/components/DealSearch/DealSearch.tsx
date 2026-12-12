@@ -1,8 +1,10 @@
+import styles from "./DealSearch.module.css";
 import { useState } from "react";
 import searchDeals from "../../api/cheapshark/client";
 import Panel from "../Panel/Panel";
 import DealSearchForm from "./DealSearchForm/DealSearchForm";
 import type { Deal } from "../../api/cheapshark/schemas";
+import DealSearchResults from "./DealSearchResults/DealSearchResults";
 
 function DealSearch() {
   type DealSearchState =
@@ -50,8 +52,18 @@ function DealSearch() {
   };
 
   return (
-    <Panel title="Deal Search">
-      <DealSearchForm onSearch={handleSearch} />
+    <Panel className={styles.dealSearch} title="Deal Search">
+      <div className={styles.wrapper}>
+        <DealSearchForm onSearch={handleSearch} />
+        {dealSearchState.type === "success" && (
+          <DealSearchResults
+            searchResults={[
+              dealSearchState.results[0],
+              dealSearchState.results[1],
+            ]}
+          />
+        )}
+      </div>
     </Panel>
   );
 }

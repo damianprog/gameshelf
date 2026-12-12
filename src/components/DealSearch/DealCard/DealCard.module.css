@@ -1,0 +1,85 @@
+.dealCard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--clr-border-main);
+  border-radius: var(--border-radius-lg);
+  overflow: clip;
+  background-color: var(--clr-surface-main);
+  position: relative;
+}
+
+.thumbnailContainer {
+  aspect-ratio: 460 / 215;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer {
+  display: grid;
+  gap: var(--spacing-400);
+}
+
+.heading {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-100);
+}
+
+.title {
+  font-size: var(--font-size-headings-sm);
+  font-weight: var(--fw-titles);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  grid-template-rows: 40px auto;
+  gap: var(--spacing-400);
+  padding: var(--spacing-600);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: var(--font-size-small);
+}
+
+.shop {
+  color: var(--clr-text-muted);
+}
+
+.rating {
+  display: flex;
+  gap: var(--spacing-100);
+  align-items: baseline;
+}
+
+.ratingShop {
+  color: var(--clr-text-subtle);
+}
+
+.ratingScore {
+  font-family: var(--ff-numbers);
+}
+
+.prices {
+  display: flex;
+  gap: var(--spacing-300);
+  font-family: var(--ff-numbers);
+  align-items: baseline;
+}
+
+.oldPrice {
+  font-size: var(--font-size-small);
+  color: var(--clr-text-subtle);
+  text-decoration: line-through;
+}
+
+.addButton {
+  width: 100%;
+}

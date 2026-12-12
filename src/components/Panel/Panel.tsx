@@ -6,11 +6,18 @@ type PanelProps = {
   title: string;
   description?: string;
   action?: ReactElement;
+  className?: string;
 };
 
-function Panel({ children, title, description, action }: PanelProps) {
+function Panel({
+  children,
+  title,
+  description,
+  action,
+  className,
+}: PanelProps) {
   return (
-    <section className={styles.panel}>
+    <section className={`${styles.panel} ${className ?? ""}`}>
       <header className={styles.heading}>
         <div className={styles.headingLeft}>
           <h2 className={styles.headingTitle}>{title}</h2>
