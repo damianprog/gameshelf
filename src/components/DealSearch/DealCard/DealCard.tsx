@@ -34,8 +34,12 @@ function DealCard({
             </span>
           </div>
           <div className={styles.prices}>
-            <span className={styles.currentPrice}>$7.99</span>
-            <span className={styles.oldPrice}>$39.99</span>
+            <span className={styles.currentPrice}>
+              ${isOnSale ? salePrice : normalPrice}
+            </span>
+            {isOnSale && (
+              <span className={styles.oldPrice}>${normalPrice}</span>
+            )}
           </div>
           <Button className={styles.addButton} variant="secondary">
             + Add to backlog

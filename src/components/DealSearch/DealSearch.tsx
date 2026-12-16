@@ -1,12 +1,25 @@
 import styles from "./DealSearch.module.css";
-import { useState } from "react";
-import searchDeals from "../../api/cheapshark/client";
+import { useEffect, useState } from "react";
+import { getStores, searchDeals } from "../../api/cheapshark/client";
 import Panel from "../Panel/Panel";
 import DealSearchForm from "./DealSearchForm/DealSearchForm";
-import type { Deal } from "../../api/cheapshark/schemas";
+import type { Deal, Store } from "../../api/cheapshark/schemas";
 import DealSearchResults from "./DealSearchResults/DealSearchResults";
 
 function DealSearch() {
+  type StoresState =
+    | {
+        type: "loading";
+      }
+    | {
+        type: "success";
+        results: Store[];
+      }
+    | {
+        type: "error";
+        message: string;
+      };
+
   type DealSearchState =
     | {
         type: "idle";
@@ -22,6 +35,10 @@ function DealSearch() {
         type: "error";
         message: string;
       };
+
+  const [storesState, setStoresState] = useState<StoresState>({
+    type: "loading",
+  });
 
   const [dealSearchState, setDealSearchState] = useState<DealSearchState>({
     type: "idle",
@@ -50,6 +67,21 @@ function DealSearch() {
       });
     }
   };
+
+  useEffect(() => {
+    const loadStores = async () => {
+      try {
+        const stores = await getStores();
+      } catch (error) {
+        console.error("Get Stores request failed: ", error);
+
+        setStoresState({
+          type: "error",
+          message: "Couldn't load stores. Try again.",
+        });
+      }
+    };
+  }, []);
 
   return (
     <Panel className={styles.dealSearch} title="Deal Search">
