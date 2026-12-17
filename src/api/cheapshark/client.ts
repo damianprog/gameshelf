@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DealsSchema, StoresSchema, type Deal, type Store } from "./schemas";
+import { DealSchema, StoresSchema, type Deal, type Store } from "./schemas";
 
 async function searchDeals(title: string): Promise<Deal[]> {
   const url = new URL(`https://www.cheapshark.com/api/1.0/deals`);
@@ -15,14 +15,17 @@ async function searchDeals(title: string): Promise<Deal[]> {
 
   const json: unknown = await response.json();
 
-  const result = DealsSchema.safeParse(json);
+  const listResult = z.array(z.unknown()).safeParse(json);
 
-  if (!result.success) {
-    console.error(z.prettifyError(result.error));
+  if (!listResult.success) {
+    console.error(z.prettifyError(listResult.error));
     throw new Error("Invalid Deals data");
   }
 
-  return result.data;
+  return listResult.data
+    .map((item) => DealSchema.safeParse(item))
+    .filter((r) => r.success)
+    .map((r) => r.data);
 }
 
 async function getStores(): Promise<Store[]> {

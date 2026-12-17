@@ -1,8 +1,10 @@
 import { z } from "zod";
 
-const PriceSchema = z.string().trim().min(1).pipe(z.coerce.number());
+const StringToNumberSchema = z.string().trim().min(1).pipe(z.coerce.number());
 const IsOnSaleSchema = z.enum(["0", "1"]).transform((v) => v === "1");
 const IsActiveSchema = z.literal([0, 1]).transform((v) => v === 1);
+const ScoreSchema = StringToNumberSchema.transform((v) => (v === 0 ? null : v));
+const SteamRatingTextSchema = z.string().nullable();
 
 const DealSchema = z
   .object({
@@ -11,9 +13,15 @@ const DealSchema = z
     title: z.string(),
     dealID: z.string(),
     storeID: z.string(),
-    salePrice: PriceSchema,
-    normalPrice: PriceSchema,
+    salePrice: StringToNumberSchema,
+    normalPrice: StringToNumberSchema,
     isOnSale: IsOnSaleSchema,
+    metacriticScore: ScoreSchema,
+    steamRatingText: SteamRatingTextSchema,
+  })
+  .refine((r) => r.salePrice <= r.normalPrice, {
+    message: "Sale price must not be greater than normal price",
+    path: ["salePrice"],
   })
   .transform((raw) => ({
     id: raw.gameID,
@@ -24,9 +32,9 @@ const DealSchema = z
     salePrice: raw.salePrice,
     normalPrice: raw.normalPrice,
     isOnSale: raw.isOnSale,
+    metacriticScore: raw.metacriticScore,
+    steamRatingText: raw.steamRatingText,
   }));
-
-const DealsSchema = z.array(DealSchema);
 
 type Deal = z.infer<typeof DealSchema>;
 
@@ -46,11 +54,4 @@ const StoresSchema = z.array(StoreSchema);
 
 type Store = z.infer<typeof StoreSchema>;
 
-export {
-  DealSchema,
-  DealsSchema,
-  type Deal,
-  StoreSchema,
-  StoresSchema,
-  type Store,
-};
+export { DealSchema, type Deal, StoreSchema, StoresSchema, type Store };
