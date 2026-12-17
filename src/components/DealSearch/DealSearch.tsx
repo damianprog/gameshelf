@@ -71,7 +71,12 @@ function DealSearch() {
   useEffect(() => {
     const loadStores = async () => {
       try {
-        const stores = await getStores();
+        const foundStores = await getStores();
+
+        setStoresState({
+          type: "success",
+          results: foundStores,
+        });
       } catch (error) {
         console.error("Get Stores request failed: ", error);
 
@@ -81,18 +86,31 @@ function DealSearch() {
         });
       }
     };
+
+    loadStores();
   }, []);
+
+  let idToStore: Map<string, Store> | undefined = undefined;
+
+  if (storesState.type === "success") {
+    idToStore = new Map<string, Store>();
+
+    for (const store of storesState.results) {
+      idToStore.set(store.id, store);
+    }
+  }
 
   return (
     <Panel className={styles.dealSearch} title="Deal Search">
       <div className={styles.wrapper}>
         <DealSearchForm onSearch={handleSearch} />
-        {dealSearchState.type === "success" && (
+        {dealSearchState.type === "success" && idToStore && (
           <DealSearchResults
             searchResults={[
               dealSearchState.results[0],
               dealSearchState.results[1],
             ]}
+            idToStore={idToStore}
           />
         )}
       </div>

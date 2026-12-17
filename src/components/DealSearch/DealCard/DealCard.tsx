@@ -1,8 +1,8 @@
 import styles from "./DealCard.module.css";
-import type { Deal } from "../../../api/cheapshark/schemas";
+import type { Deal, Store } from "../../../api/cheapshark/schemas";
 import Button from "../../Button/Button";
 
-type DealCardProps = Deal;
+type DealCardProps = Deal & { store: Store };
 
 function DealCard({
   id,
@@ -12,7 +12,7 @@ function DealCard({
   isOnSale,
   normalPrice,
   salePrice,
-  storeID,
+  store,
 }: DealCardProps) {
   return (
     <div className={styles.dealCard}>
@@ -29,7 +29,7 @@ function DealCard({
           <div className={styles.meta}>
             <span className={styles.shop}>Steam &middot; 2024</span>
             <span className={styles.rating}>
-              <span className={styles.ratingShop}>Steam</span>
+              <span className={styles.ratingShop}>{store.name}</span>
               <span className={styles.ratingScore}>86%</span>
             </span>
           </div>
