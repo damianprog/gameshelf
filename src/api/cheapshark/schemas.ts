@@ -5,6 +5,10 @@ const IsOnSaleSchema = z.enum(["0", "1"]).transform((v) => v === "1");
 const IsActiveSchema = z.literal([0, 1]).transform((v) => v === 1);
 const ScoreSchema = StringToNumberSchema.transform((v) => (v === 0 ? null : v));
 const SteamRatingTextSchema = z.string().nullable();
+const DateInSecondsSchema = z
+  .number()
+  .transform((v) => (v === 0 ? null : new Date(v * 1000)));
+const PublisherSchema = z.string().transform((v) => (v === "N/A" ? null : v));
 
 const DealSchema = z
   .object({
@@ -54,4 +58,42 @@ const StoresSchema = z.array(StoreSchema);
 
 type Store = z.infer<typeof StoreSchema>;
 
-export { DealSchema, type Deal, StoreSchema, StoresSchema, type Store };
+const DealDetailsSchema = z
+  .object({
+    gameInfo: z.object({
+      gameID: z.string(),
+      thumb: z.string(),
+      salePrice: StringToNumberSchema,
+      retailPrice: StringToNumberSchema,
+      publisher: PublisherSchema,
+      name: z.string(),
+      steamRatingPercent: ScoreSchema,
+      steamRatingText: SteamRatingTextSchema,
+      releaseDate: DateInSecondsSchema,
+      storeID: z.string(),
+    }),
+  })
+  .transform((raw) => ({
+    id: raw.gameInfo.gameID,
+    thumbnail: raw.gameInfo.thumb,
+    salePrice: raw.gameInfo.salePrice,
+    normalPrice: raw.gameInfo.retailPrice,
+    publisher: raw.gameInfo.publisher,
+    title: raw.gameInfo.name,
+    steamRatingPercent: raw.gameInfo.steamRatingPercent,
+    steamRatingText: raw.gameInfo.steamRatingText,
+    releaseDate: raw.gameInfo.releaseDate,
+    storeID: raw.gameInfo.storeID,
+  }));
+
+type DealDetails = z.infer<typeof DealDetailsSchema>;
+
+export {
+  DealSchema,
+  type Deal,
+  StoreSchema,
+  StoresSchema,
+  type Store,
+  DealDetailsSchema,
+  type DealDetails,
+};
